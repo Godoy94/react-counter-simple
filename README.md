@@ -1,68 +1,63 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Contador Pro (React Counter Simple)
 
-## Available Scripts
+Suíte de contadores nomeados construída com **React 19**, **TypeScript** e **Vite**, com suporte a passo configurável, limites mínimo e máximo, pilha de desfazer/refazer, histórico de operações, atalhos de teclado e persistência automática no `localStorage`.
 
-In the project directory, you can run:
+![Prévia do Contador Pro](docs/screenshot.png)
 
-### `yarn start`
+## Funcionalidades
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- **Múltiplos contadores nomeados:** crie, renomeie, duplique e exclua contadores com soma total em tempo real.
+- **Passo configurável:** atalhos rápidos (`1`, `5`, `10`, `25`) ou valor personalizado.
+- **Limites mínimo e máximo:** restrição automática de valores e barra de progresso percentual quando ambos os limites estão definidos.
+- **Desfazer e Refazer:** histórico de estados com suporte a `Ctrl+Z` e `Ctrl+Y` / `Ctrl+Shift+Z`.
+- **Histórico detalhado:** registro cronológico de cada incremento, decremento, reinício ou ação desfeita.
+- **Atalhos de teclado:** `↑` / `+` para somar, `↓` / `-` para subtrair e `R` para reiniciar.
+- **Persistência local:** todos os contadores e configurações são salvos automaticamente no navegador.
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+## Stack
 
-### `yarn test`
+- React 19.3.1 + TypeScript 5
+- Vite 6
+- Vitest + Testing Library
+- ESLint 9 (flat config)
+- Lucide React
+- GitHub Actions CI (Node 22)
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Estrutura do projeto
 
-### `yarn build`
+```text
+src/
+├── components/
+│   ├── CounterSidebar.tsx   # Lista, criação, duplicação e remoção de contadores
+│   ├── CounterStage.tsx     # Painel principal, controles, passo, limites e atalhos
+│   └── HistoryPanel.tsx     # Log cronológico de alterações
+├── hooks/
+│   └── useCounters.ts       # Estado global, persistência em localStorage e atalhos
+├── types/
+│   └── counter.ts           # Tipagens de domínio
+├── utils/
+│   ├── counterLogic.ts      # Regras puras de cálculo, clamping e undo/redo
+│   └── counterLogic.test.ts # Testes unitários da lógica
+├── App.tsx
+├── App.test.tsx             # Testes de componente e interação
+└── main.tsx
+```
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Como executar
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
+```bash
+# Instalar dependências
+npm install
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# Rodar em modo de desenvolvimento
+npm run dev
 
-### `yarn eject`
+# Executar lint
+npm run lint
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+# Executar testes
+npm test
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `yarn build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+# Gerar build de produção
+npm run build
+```
